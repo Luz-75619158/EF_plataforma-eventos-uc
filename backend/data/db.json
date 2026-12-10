@@ -1,0 +1,212 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Conferencia de Arquitectura Frontend con React",
+      "description": "Buenas prácticas para diseñar aplicaciones escalables con componentes reutilizables y manejo eficiente del estado.",
+      "category": "Conferencia",
+      "date": "2026-12-18",
+      "time": "10:00",
+      "location": "Auditorio Central - Campus Huancayo",
+      "speaker": "Mg. Carlos Mendoza",
+      "capacity": 80
+    },
+    {
+      "id": 2,
+      "title": "Taller Práctico de Testing con Jest y React Testing Library",
+      "description": "Implementación de pruebas unitarias, de componentes y de integración en aplicaciones React.",
+      "category": "Taller",
+      "date": "2026-12-20",
+      "time": "15:00",
+      "location": "Laboratorio de Cómputo B-204",
+      "speaker": "Ing. Lucía Paredes",
+      "capacity": 35
+    },
+    {
+      "id": 3,
+      "title": "Seminario de Experiencia de Usuario (UX) y Accesibilidad Web",
+      "description": "Principios de usabilidad, diseño responsivo y estándares de accesibilidad aplicados a plataformas educativas.",
+      "category": "Seminario",
+      "date": "2026-12-22",
+      "time": "18:00",
+      "location": "Modalidad Virtual - Zoom Institucional",
+      "speaker": "Dra. Valeria Quispe",
+      "capacity": 120
+    },
+    {
+      "id": 4,
+      "title": "Taller de Integración de APIs REST con Axios y React Router",
+      "description": "Consumo de servicios REST, manejo de errores HTTP, interceptores y navegación protegida en SPAs.",
+      "category": "Taller",
+      "date": "2026-12-23",
+      "time": "16:30",
+      "location": "Laboratorio de Cómputo A-301 - Campus Lima",
+      "speaker": "Ing. Diego Fernández",
+      "capacity": 40
+    },
+    {
+      "id": 5,
+      "title": "Conferencia de Seguridad en Aplicaciones Web Modernas",
+      "description": "Protección frente a vulnerabilidades OWASP Top 10, manejo seguro de tokens y validación de datos.",
+      "category": "Conferencia",
+      "date": "2026-12-26",
+      "time": "11:00",
+      "location": "Auditorio Campus Arequipa",
+      "speaker": "Dr. Ricardo Huamán",
+      "capacity": 100
+    },
+    {
+      "id": 6,
+      "title": "Seminario de Metodologías Ágiles y Control de Versiones con Git",
+      "description": "Flujos de trabajo colaborativos con Gitflow, Pull Requests y revisión de código en equipos académicos.",
+      "category": "Seminario",
+      "date": "2026-12-28",
+      "time": "19:00",
+      "location": "Modalidad Virtual - Google Meet",
+      "speaker": "Mg. Andrea Soto",
+      "capacity": 90
+    },
+    {
+      "id": 7,
+      "title": "Jornada Académica de Innovación Tecnológica Universitaria",
+      "description": "Presentación de proyectos de investigación estudiantil en ingeniería web, nube e inteligencia artificial.",
+      "category": "Evento Académico",
+      "date": "2027-01-05",
+      "time": "09:30",
+      "location": "Pabellón de Innovación - Campus Cusco",
+      "speaker": "Comité de Investigación UC",
+      "capacity": 150
+    },
+    {
+      "id": 8,
+      "title": "Taller de Pruebas End-to-End con Cypress",
+      "description": "Automatización de flujos funcionales completos desde el navegador para garantizar la calidad del software.",
+      "category": "Taller",
+      "date": "2027-01-08",
+      "time": "17:00",
+      "location": "Laboratorio de Software C-102",
+      "speaker": "Ing. Sebastián Chávez",
+      "capacity": 30
+    }
+  ],
+  "participants": [
+    {
+      "id": 1,
+      "fullName": "Ana María Torres Huamán",
+      "email": "atorres@continental.edu.pe",
+      "code": "72451890",
+      "role": "Estudiante"
+    },
+    {
+      "id": 2,
+      "fullName": "Jorge Luis Salazar Rojas",
+      "email": "jsalazar@continental.edu.pe",
+      "code": "41892034",
+      "role": "Docente"
+    },
+    {
+      "id": 3,
+      "fullName": "Camila Fernanda Vega Ramos",
+      "email": "cvega@continental.edu.pe",
+      "code": "75612098",
+      "role": "Estudiante"
+    },
+    {
+      "id": 4,
+      "fullName": "Mateo Alejandro Castillo Pérez",
+      "email": "mcastillo@continental.edu.pe",
+      "code": "73849201",
+      "role": "Estudiante"
+    },
+    {
+      "id": 5,
+      "fullName": "Patricia Elena Mendoza Flores",
+      "email": "pmendoza@continental.edu.pe",
+      "code": "40981234",
+      "role": "Docente"
+    },
+    {
+      "id": 6,
+      "fullName": "Luis Enrique Quispe Apaza",
+      "email": "lquispe@continental.edu.pe",
+      "code": "74129856",
+      "role": "Estudiante"
+    },
+    {
+      "id": 7,
+      "fullName": "Sofía Valentina Morales Díaz",
+      "email": "smorales@continental.edu.pe",
+      "code": "76234019",
+      "role": "Estudiante"
+    },
+    {
+      "id": 8,
+      "fullName": "Fernando Gabriel Navarro Silva",
+      "email": "fnavarro@continental.edu.pe",
+      "code": "42567891",
+      "role": "Docente"
+    }
+  ],
+  "registrations": [
+    {
+      "id": 1,
+      "eventId": 1,
+      "participantId": 1,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 2,
+      "eventId": 1,
+      "participantId": 2,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 3,
+      "eventId": 1,
+      "participantId": 4,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 4,
+      "eventId": 2,
+      "participantId": 3,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 5,
+      "eventId": 2,
+      "participantId": 6,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 6,
+      "eventId": 3,
+      "participantId": 1,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 7,
+      "eventId": 3,
+      "participantId": 5,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 8,
+      "eventId": 4,
+      "participantId": 7,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 9,
+      "eventId": 5,
+      "participantId": 8,
+      "registeredAt": "2026-12-09"
+    },
+    {
+      "id": 10,
+      "eventId": 6,
+      "participantId": 4,
+      "registeredAt": "2026-12-09"
+    }
+  ]
+}
