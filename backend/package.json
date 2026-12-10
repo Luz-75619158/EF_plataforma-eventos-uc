@@ -1,0 +1,12 @@
+{
+  "name": "eventos-universitarios-backend",
+  "version": "1.0.0",
+  "description": "API REST simulada con json-server para la gestión de eventos universitarios y participantes",
+  "private": true,
+  "scripts": {
+    "start": "json-server --watch data/db.json --host 0.0.0.0 --port 3001"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}
