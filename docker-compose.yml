@@ -1,0 +1,9 @@
+services:
+  backend:
+    build: ./backend
+    container_name: eventos-backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/data:/app/data
+    restart: unless-stopped
