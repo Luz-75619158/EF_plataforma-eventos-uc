@@ -7,3 +7,17 @@ services:
     volumes:
       - ./backend/data:/app/data
     restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: eventos-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    restart: unless-stopped
