@@ -1,28 +1,72 @@
-import { Box, Container, Paper, Typography } from "@mui/material";
-import EventAvailableIcon from "@mui/icons-material/EventAvailable";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { Paper, Typography } from "@mui/material";
+import Layout from "./components/common/Layout";
+
+function SectionPlaceholder({ title, description }) {
+  return (
+    <Paper sx={{ p: 4, borderRadius: 3 }}>
+      <Typography variant="h5" gutterBottom>
+        {title}
+      </Typography>
+      <Typography variant="body1" color="text.secondary">
+        {description}
+      </Typography>
+    </Paper>
+  );
+}
 
 function App() {
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        bgcolor: "#f5f7fa",
-        display: "flex",
-        alignItems: "center",
-      }}
-    >
-      <Container maxWidth="sm">
-        <Paper elevation={2} sx={{ p: 4, textAlign: "center", borderRadius: 3 }}>
-          <EventAvailableIcon color="primary" sx={{ fontSize: 56, mb: 1 }} />
-          <Typography variant="h4" component="h1" gutterBottom fontWeight={700}>
-            Eventos Universitarios UC
-          </Typography>
-          <Typography variant="body1" color="text.secondary">
-            Frontend inicializado con React, Vite y Material UI.
-          </Typography>
-        </Paper>
-      </Container>
-    </Box>
+    <Layout>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <SectionPlaceholder
+              title="Gestión de Eventos Universitarios"
+              description="Aquí se mostrará el catálogo, búsqueda y gestión de eventos."
+            />
+          }
+        />
+        <Route
+          path="/events/new"
+          element={
+            <SectionPlaceholder
+              title="Registrar Nuevo Evento"
+              description="Aquí irá el formulario para crear un evento académico."
+            />
+          }
+        />
+        <Route
+          path="/events/:id"
+          element={
+            <SectionPlaceholder
+              title="Detalle del Evento e Inscritos"
+              description="Aquí se mostrará el detalle del evento y sus participantes inscritos."
+            />
+          }
+        />
+        <Route
+          path="/events/:id/edit"
+          element={
+            <SectionPlaceholder
+              title="Editar Evento"
+              description="Aquí irá el formulario para actualizar un evento."
+            />
+          }
+        />
+        <Route
+          path="/participants"
+          element={
+            <SectionPlaceholder
+              title="Gestión de Participantes"
+              description="Aquí se registrarán y consultarán los participantes."
+            />
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Layout>
   );
 }
 
