@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Paper, Typography } from "@mui/material";
 import Layout from "./components/common/Layout";
+import EventsPage from "./pages/EventsPage";
+import EventFormPage from "./pages/EventFormPage";
 
 function SectionPlaceholder({ title, description }) {
   return (
@@ -19,24 +21,8 @@ function App() {
   return (
     <Layout>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <SectionPlaceholder
-              title="Gestión de Eventos Universitarios"
-              description="Aquí se mostrará el catálogo, búsqueda y gestión de eventos."
-            />
-          }
-        />
-        <Route
-          path="/events/new"
-          element={
-            <SectionPlaceholder
-              title="Registrar Nuevo Evento"
-              description="Aquí irá el formulario para crear un evento académico."
-            />
-          }
-        />
+        <Route path="/" element={<EventsPage />} />
+        <Route path="/events/new" element={<EventFormPage />} />
         <Route
           path="/events/:id"
           element={
@@ -46,15 +32,7 @@ function App() {
             />
           }
         />
-        <Route
-          path="/events/:id/edit"
-          element={
-            <SectionPlaceholder
-              title="Editar Evento"
-              description="Aquí irá el formulario para actualizar un evento."
-            />
-          }
-        />
+        <Route path="/events/:id/edit" element={<EventFormPage />} />
         <Route
           path="/participants"
           element={
