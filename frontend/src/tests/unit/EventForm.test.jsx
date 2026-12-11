@@ -33,7 +33,9 @@ describe("EventForm", () => {
       </MemoryRouter>
     );
 
-    await user.type(screen.getByLabelText(/título del evento/i), "Taller de Testing");
+    fireEvent.change(screen.getByLabelText(/título del evento/i), {
+      target: { value: "Taller de Testing" },
+    });
     fireEvent.change(screen.getByLabelText(/capacidad/i), {
       target: { value: "50" },
     });
@@ -43,12 +45,15 @@ describe("EventForm", () => {
     fireEvent.change(screen.getByLabelText(/hora/i), {
       target: { value: "14:30" },
     });
-    await user.type(screen.getByLabelText(/ubicación/i), "Laboratorio B-101");
-    await user.type(screen.getByLabelText(/ponente/i), "Ing. Lucía Paredes");
-    await user.type(
-      screen.getByLabelText(/descripción/i),
-      "Taller completo de pruebas unitarias e integración."
-    );
+    fireEvent.change(screen.getByLabelText(/ubicación/i), {
+      target: { value: "Laboratorio B-101" },
+    });
+    fireEvent.change(screen.getByLabelText(/ponente/i), {
+      target: { value: "Ing. Lucía Paredes" },
+    });
+    fireEvent.change(screen.getByLabelText(/descripción/i), {
+      target: { value: "Taller completo de pruebas unitarias e integración." },
+    });
 
     await user.click(screen.getByRole("button", { name: /registrar evento/i }));
 

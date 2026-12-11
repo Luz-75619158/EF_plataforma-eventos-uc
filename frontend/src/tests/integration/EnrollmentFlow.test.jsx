@@ -76,7 +76,7 @@ function renderDetailPage() {
 
 describe("Flujo de integración: Inscripción y Consulta de Inscritos", () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    jest.resetAllMocks();
   });
 
   test("muestra el evento, participantes inscritos y permite inscribir hasta llenar el cupo", async () => {
@@ -94,7 +94,7 @@ describe("Flujo de integración: Inscripción y Consulta de Inscritos", () => {
     expect(screen.getByText("Cupos ocupados: 1 de 2 (50%)")).toBeInTheDocument();
     expect(screen.getByText("Ana María Torres Huamán")).toBeInTheDocument();
 
-    await user.click(screen.getByLabelText(/participante/i));
+    await user.click(screen.getByRole("combobox", { name: /participante/i }));
     await user.click(
       screen.getByRole("option", { name: /jorge luis salazar rojas/i })
     );
@@ -137,10 +137,10 @@ describe("Flujo de integración: Inscripción y Consulta de Inscritos", () => {
     });
 
     expect(
-      screen.getByText(/inscripción anulada correctamente/i)
+      await screen.findByText(/inscripción anulada correctamente/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/aún no hay participantes inscritos/i)
+      await screen.findByText(/aún no hay participantes inscritos/i)
     ).toBeInTheDocument();
   });
 });
