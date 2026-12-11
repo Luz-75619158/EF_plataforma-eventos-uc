@@ -2,23 +2,46 @@
 
 Proyecto para la Evaluación Final (EF) de **Desarrollo de aplicaciones web — Universidad Continental**.
 
-## Backend
+## Arquitectura del proyecto
 
-- `backend/`: API REST simulada con **json-server** (`0.17.4`) y persistencia en `backend/data/db.json`.
-- `docker-compose.yml`: Orquestación de contenedores con Docker.
+```text
+plataforma-eventos-uc/
+├── docker-compose.yml            # Orquestación de backend + frontend
+├── backend/                      # API REST simulada con json-server (puerto 3001)
+│   ├── Dockerfile
+│   ├── package.json
+│   └── data/db.json              # Persistencia JSON (events, participants, registrations)
+└── frontend/                     # Aplicación SPA en React + Vite + Material UI (puerto 5173)
+    ├── Dockerfile
+    ├── jest.config.cjs
+    ├── babel.config.cjs
+    └── src/
+        ├── services/             # Cliente Axios y servicios REST
+        ├── components/           # Componentes reutilizables (common, events, participants)
+        ├── pages/                # Vistas conectadas con React Router
+        └── tests/                # Pruebas unitarias y de integración (Jest + RTL)
+```
+
+## Tecnologías utilizadas
+
+- **Frontend:** React 18, Vite, React Router DOM, Axios, Material UI (`@mui/material`).
+- **Backend simulado:** `json-server` (`0.17.4`) con `db.json`.
+- **Testing:** Jest + React Testing Library (`@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`).
+- **Contenedores:** Docker y Docker Compose.
 
 ## Requisitos previos
 
 - `Docker` Desktop instalado y en ejecución.
 - `Git` para el control de versiones.
 
-## Cómo levantar el backend con Docker
+## Cómo levantar el proyecto completo con Docker
 
 ```bash
 docker compose up --build
 ```
 
-La API quedará disponible en `http://localhost:3001`.
+- **Frontend (React + Material UI):** `http://localhost:5173`
+- **Backend (API REST `json-server`):** `http://localhost:3001`
 
 Para detener los contenedores:
 
@@ -26,7 +49,29 @@ Para detener los contenedores:
 docker compose down
 ```
 
-## Endpoints disponibles
+## Rutas principales del Frontend
+
+- `/` — Listado, búsqueda, filtro por categoría y eliminación de eventos.
+- `/events/new` — Registro de un nuevo evento académico.
+- `/events/:id/edit` — Actualización de un evento existente.
+- `/events/:id` — Detalle del evento, inscripción de participantes y consulta de inscritos.
+- `/participants` — Registro, búsqueda y listado de participantes (estudiantes y docentes).
+
+## Cómo ejecutar las pruebas automatizadas (Jest + RTL)
+
+Con los contenedores levantados, ejecuta las pruebas dentro del contenedor `frontend`:
+
+```bash
+docker compose exec frontend npm test
+```
+
+Para generar el reporte de cobertura de código:
+
+```bash
+docker compose exec frontend npm run test:coverage
+```
+
+## Endpoints disponibles en el Backend
 
 ### Gestión de Eventos (`/events`)
 - `GET /events` — Listar todos los eventos
@@ -41,6 +86,7 @@ docker compose down
 - `GET /participants` — Listar participantes
 - `GET /participants?q=texto` — Buscar participantes
 - `POST /participants` — Registrar un participante
+- `DELETE /participants/:id` — Eliminar un participante
 
 ### Inscripciones (`/registrations`)
 - `GET /registrations` — Listar todas las inscripciones
